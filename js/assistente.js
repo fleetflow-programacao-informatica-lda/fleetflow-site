@@ -15,25 +15,11 @@
   const MAIL = 'support@fleetflow.systems';
   const MAX_FLEET = 100000;
 
-  // Tabela pública (app.fleetflow.systems → Preços). Tudo + IVA, mensal ou anual, sem período grátis.
-  const PLANS = {
-    manual: { m: 150, y: 1500, max: 30 },
-    planner: { m: 200, y: 2000, max: 50 },
-    carrier: { m: 299, y: 3000, max: 50 },
-  };
-  // Empresas grandes: um preço por empresa, pelo tamanho da frota.
-  const TIERS = [
-    { min: 51, max: 99, m: 599, y: 5000 },
-    { min: 100, max: 149, m: 999, y: 10000 },
-    { min: 150, max: 299, m: 2000, y: 20000 },
-    { min: 300, max: 999, m: 4000, y: 40000, master: true },
-    { min: 1000, max: Infinity, m: 10000, y: 100000 },
-  ];
+  // 02/12 (founder): preços só a pedido — a tabela saiu deste ficheiro público (fica no histórico do git).
 
   const LINK = (href, text) => `<a href="${href}" target="_blank" rel="noopener">${text}</a>`;
   const MAILTO = `<a href="mailto:${MAIL}">${MAIL}</a>`;
   const fmt = (v, l) => String(v).replace(/\B(?=(\d{3})+(?!\d))/g, l === 'en' ? ',' : ' ');
-  const money = (v, l) => (l === 'en' ? `€${fmt(v, l)}` : `${fmt(v, l)} €`);
 
   // Respostas: um texto, ou uma lista de parágrafos (os que começam por "<ul" são listas). Só texto fixo deste
   // ficheiro, com links nossos; o que a pessoa escreve nunca entra aqui.
@@ -42,7 +28,7 @@
       launch: 'Dúvidas? Pergunta aqui',
       launchAria: 'Abrir o assistente da FleetFlow',
       title: 'Assistente FleetFlow',
-      sub: 'Preços e respostas na hora',
+      sub: 'Respostas na hora',
       close: 'Fechar o assistente',
       chipsAria: 'Sugestões de resposta',
       inputLabel: 'Escreve a tua pergunta',
@@ -58,13 +44,14 @@
         gps: 'GPS', invoice: 'Faturação', security: 'Segurança e RGPD', contract: 'Contrato e cancelamento',
         import: 'Importar dados', support: 'Apoio e formação', sites: 'Sites com movimento', custom: 'Software à medida',
         where: 'Onde estão?', about: 'Quem são?', menu: 'Outra pergunta', other: 'Outra frota',
-        demo: 'Ver demonstração', signup: 'Criar conta',
+        demo: 'Ver demonstração', signup: 'Entrar',
         quoteSite: 'Pedir orçamento do site', quoteSoftware: 'Pedir orçamento', quotePlatform: 'Pedir proposta',
       },
       msg: {
         hello: 'Olá! Sou o assistente da FleetFlow, o TMS completo para transportadoras. Pergunta-me o que quiseres — preços para a tua frota, o Orbit, integrações, oficina, como começar — ou fala com a equipa.',
         menu: 'Claro. Sobre o que queres saber mais?',
         more: 'Aqui tens mais temas:',
+        quote: (n) => `Os preços dependem do tamanho da frota e dos módulos, por isso enviamos-te uma proposta para ${n}. Deixa o teu contacto e respondemos-te por email.`,
         askFleet: 'Quantos camiões tem a tua frota? Escreve o número ou escolhe um abaixo.',
         badFleet: 'Não percebi o número. Escreve só quantos camiões tens — por exemplo 25.',
         fallback: 'Ainda não sei responder a isso. Experimenta com outras palavras — por exemplo preços, o Orbit, integrações ou a oficina — ou deixa o teu contacto e uma pessoa da equipa responde-te.',
@@ -77,7 +64,7 @@
         ],
         benefits: [
           'O que ganhas com a FleetFlow:',
-          '<ul><li><b>Menos tempo a planear</b> — o dia ou a semana numa só vista, com as cargas ordenadas de norte a sul.</li><li><b>Menos quilómetros em vazio</b> — o Orbit propõe o plano a pensar nos retornos e a Bolsa de Cargas ajuda a encher camiões.</li><li><b>Tudo num só sítio</b> — cargas, e-CMR, motoristas, mapa, oficina e stock, sem folhas soltas.</li><li><b>Motoristas informados</b> pela app, com menos telefonemas.</li><li><b>Faturas sem escrever tudo outra vez</b> — as cargas feitas viram rascunho no teu programa de faturação.</li><li><b>Preços públicos</b>, desde 150 €/mês + IVA, mensal ou anual.</li></ul>',
+          '<ul><li><b>Menos tempo a planear</b> — o dia ou a semana numa só vista, com as cargas ordenadas de norte a sul.</li><li><b>Menos quilómetros em vazio</b> — o Orbit propõe o plano a pensar nos retornos e a Bolsa de Cargas ajuda a encher camiões.</li><li><b>Tudo num só sítio</b> — cargas, e-CMR, motoristas, mapa, oficina e stock, sem folhas soltas.</li><li><b>Motoristas informados</b> pela app, com menos telefonemas.</li><li><b>Faturas sem escrever tudo outra vez</b> — as cargas feitas viram rascunho no teu programa de faturação.</li><li><b>Proposta à medida</b> da tua frota e dos módulos que usas.</li></ul>',
           'A melhor forma de ver se serve à tua empresa é abrir a demonstração ao vivo.',
         ],
         orbit: [
@@ -96,7 +83,7 @@
         ],
         demo: `Mostramos-te a plataforma completa, com dados de exemplo, numa ${LINK(DEMO, 'demonstração de 30 minutos')} — marcas o dia e a hora que te der jeito.`,
         start: [
-          `Crias a conta online em ${LINK(SIGNUP, 'app.fleetflow.systems')} em poucos minutos e escolhes o plano pelo tamanho da frota. A equipa aprova a conta e a subscrição começa paga, mensal ou anual — não há período grátis.`,
+          'Pedes-nos uma proposta — aqui ou por email — e enviamos-te o plano e o preço à medida da tua frota. Quando aceitas, a equipa cria a conta contigo; a subscrição é mensal ou anual, sem período grátis.',
           'Depois importas motoristas, veículos e clientes a partir de Excel e envias aos motoristas o link da app, que se instala num toque.',
           `Antes de decidir, vê a ${LINK(DEMO, 'demonstração de 30 minutos')}.`,
         ],
@@ -126,7 +113,7 @@
         workshop: [
           'Temos software de oficina completo:',
           '<ul><li>Trabalhos por viatura, agenda de marcações e histórico.</li><li>Revisões, pneus e quilómetros com avisos.</li><li>Stock de peças sempre contado e gastos por viatura.</li><li>Folha de obra em PDF e a app da oficina para a equipa.</li><li>Peças e viaturas importadas de PDF, Excel ou CSV.</li></ul>',
-          `Vem nos planos com oficina e existe também como produto só de oficina — vê os preços em ${LINK(SIGNUP, 'app.fleetflow.systems')} ou pede-nos uma proposta.`,
+          `Vem nos planos com oficina e existe também como produto só de oficina — pede-nos uma proposta.`,
         ],
         cars: [
           'Para empresas de porta-automóveis temos o pacote <b>Transporte de veículos</b> — a FleetFlow completa e uma área feita para transportar carros:',
@@ -193,7 +180,7 @@
       launch: 'Questions? Ask here',
       launchAria: 'Open the FleetFlow assistant',
       title: 'FleetFlow assistant',
-      sub: 'Prices and answers, instantly',
+      sub: 'Answers, instantly',
       close: 'Close the assistant',
       chipsAria: 'Suggested replies',
       inputLabel: 'Type your question',
@@ -209,13 +196,14 @@
         gps: 'GPS', invoice: 'Invoicing', security: 'Security and GDPR', contract: 'Contract and cancelling',
         import: 'Importing data', support: 'Support and training', sites: 'Websites with motion', custom: 'Custom software',
         where: 'Where are you?', about: 'Who are you?', menu: 'Another question', other: 'Another fleet size',
-        demo: 'See the demo', signup: 'Create account',
+        demo: 'See the demo', signup: 'Sign in',
         quoteSite: 'Get a website quote', quoteSoftware: 'Get a quote', quotePlatform: 'Ask for a proposal',
       },
       msg: {
         hello: "Hi! I'm the FleetFlow assistant — the complete TMS for transport companies. Ask me anything: prices for your fleet, Orbit, integrations, the workshop, how to start — or talk to the team.",
         menu: 'Sure. What would you like to know more about?',
         more: 'Here are more topics:',
+        quote: (n) => `Prices depend on fleet size and modules, so we send you a proposal for ${n}. Leave your contact and we reply by email.`,
         askFleet: 'How many trucks are in your fleet? Type the number or pick one below.',
         badFleet: "I didn't catch the number. Just type how many trucks you have — for example 25.",
         fallback: "I can't answer that one yet. Try other words — for example prices, Orbit, integrations or the workshop — or leave your contact and a person from the team will reply.",
@@ -228,7 +216,7 @@
         ],
         benefits: [
           'What you gain with FleetFlow:',
-          '<ul><li><b>Less time planning</b> — the day or the week in one view, with loads sorted north to south.</li><li><b>Fewer empty kilometres</b> — Orbit proposes the plan with return loads in mind, and the Load Exchange helps fill trucks.</li><li><b>Everything in one place</b> — loads, e-CMR, drivers, map, workshop and stock, no loose spreadsheets.</li><li><b>Drivers kept informed</b> through the app, with fewer phone calls.</li><li><b>Invoices without retyping</b> — completed loads become drafts in your invoicing software.</li><li><b>Public prices</b>, from €150/month + VAT, monthly or yearly.</li></ul>',
+          '<ul><li><b>Less time planning</b> — the day or the week in one view, with loads sorted north to south.</li><li><b>Fewer empty kilometres</b> — Orbit proposes the plan with return loads in mind, and the Load Exchange helps fill trucks.</li><li><b>Everything in one place</b> — loads, e-CMR, drivers, map, workshop and stock, no loose spreadsheets.</li><li><b>Drivers kept informed</b> through the app, with fewer phone calls.</li><li><b>Invoices without retyping</b> — completed loads become drafts in your invoicing software.</li><li><b>A proposal made to measure</b> for your fleet and the modules you use.</li></ul>',
           'The best way to see if it fits your company is to open the live demo.',
         ],
         orbit: [
@@ -247,7 +235,7 @@
         ],
         demo: `We show you the full platform with sample data in a ${LINK(DEMO, '30-minute demo')} — pick the day and time that suits you.`,
         start: [
-          `Create your account online at ${LINK(SIGNUP, 'app.fleetflow.systems')} in a few minutes and pick the plan by fleet size. The team approves the account and the subscription starts paid, monthly or yearly — there is no free trial.`,
+          'Ask us for a proposal — here or by email — and we send you the plan and price for your fleet. Once you accept, the team sets up the account with you; the subscription is monthly or yearly, with no free trial.',
           'Then you import drivers, vehicles and customers from Excel and send your drivers the app link, which installs in one tap.',
           `Before deciding, see the ${LINK(DEMO, '30-minute demo')}.`,
         ],
@@ -277,7 +265,7 @@
         workshop: [
           'We have complete workshop software:',
           '<ul><li>Jobs per vehicle, appointment calendar and history.</li><li>Services, tyres and mileage with reminders.</li><li>Parts stock always counted and costs per vehicle.</li><li>Job sheet in PDF and the workshop app for the team.</li><li>Parts and vehicles imported from PDF, Excel or CSV.</li></ul>',
-          `It comes with the plans that include the workshop and also as a workshop-only product — see prices at ${LINK(SIGNUP, 'app.fleetflow.systems')} or ask us for a proposal.`,
+          `It comes with the plans that include the workshop and also as a workshop-only product — ask us for a proposal.`,
         ],
         cars: [
           'For car-carrier companies we have the <b>Vehicle transport</b> package — the full FleetFlow plus an area built for moving cars:',
@@ -344,7 +332,7 @@
       launch: '¿Dudas? Pregunta aquí',
       launchAria: 'Abrir el asistente de FleetFlow',
       title: 'Asistente FleetFlow',
-      sub: 'Precios y respuestas al momento',
+      sub: 'Respuestas al momento',
       close: 'Cerrar el asistente',
       chipsAria: 'Respuestas sugeridas',
       inputLabel: 'Escribe tu pregunta',
@@ -360,13 +348,14 @@
         gps: 'GPS', invoice: 'Facturación', security: 'Seguridad y RGPD', contract: 'Contrato y cancelación',
         import: 'Importar datos', support: 'Soporte y formación', sites: 'Webs con movimiento', custom: 'Software a medida',
         where: '¿Dónde estáis?', about: '¿Quiénes sois?', menu: 'Otra pregunta', other: 'Otra flota',
-        demo: 'Ver la demostración', signup: 'Crear cuenta',
+        demo: 'Ver la demostración', signup: 'Entrar',
         quoteSite: 'Pedir presupuesto de web', quoteSoftware: 'Pedir presupuesto', quotePlatform: 'Pedir propuesta',
       },
       msg: {
         hello: '¡Hola! Soy el asistente de FleetFlow, el TMS completo para empresas de transporte. Pregúntame lo que quieras — precios para tu flota, Orbit, integraciones, taller, cómo empezar — o habla con el equipo.',
         menu: 'Claro. ¿Sobre qué quieres saber más?',
         more: 'Aquí tienes más temas:',
+        quote: (n) => `Los precios dependen del tamaño de la flota y de los módulos, así que te enviamos una propuesta para ${n}. Deja tu contacto y te respondemos por email.`,
         askFleet: '¿Cuántos camiones tiene tu flota? Escribe el número o elige uno abajo.',
         badFleet: 'No he entendido el número. Escribe solo cuántos camiones tienes — por ejemplo 25.',
         fallback: 'Todavía no sé responder a eso. Prueba con otras palabras — por ejemplo precios, Orbit, integraciones o el taller — o deja tu contacto y una persona del equipo te responderá.',
@@ -379,7 +368,7 @@
         ],
         benefits: [
           'Lo que ganas con FleetFlow:',
-          '<ul><li><b>Menos tiempo planificando</b> — el día o la semana en una sola vista, con las cargas ordenadas de norte a sur.</li><li><b>Menos kilómetros en vacío</b> — Orbit propone el plan pensando en los retornos y la Bolsa de Cargas ayuda a llenar camiones.</li><li><b>Todo en un solo sitio</b> — cargas, e-CMR, conductores, mapa, taller y stock, sin hojas sueltas.</li><li><b>Conductores informados</b> por la app, con menos llamadas.</li><li><b>Facturas sin volver a escribirlo todo</b> — las cargas hechas se convierten en borradores en tu programa de facturación.</li><li><b>Precios públicos</b>, desde 150 €/mes + IVA, mensual o anual.</li></ul>',
+          '<ul><li><b>Menos tiempo planificando</b> — el día o la semana en una sola vista, con las cargas ordenadas de norte a sur.</li><li><b>Menos kilómetros en vacío</b> — Orbit propone el plan pensando en los retornos y la Bolsa de Cargas ayuda a llenar camiones.</li><li><b>Todo en un solo sitio</b> — cargas, e-CMR, conductores, mapa, taller y stock, sin hojas sueltas.</li><li><b>Conductores informados</b> por la app, con menos llamadas.</li><li><b>Facturas sin volver a escribirlo todo</b> — las cargas hechas se convierten en borradores en tu programa de facturación.</li><li><b>Propuesta a medida</b> de tu flota y de los módulos que usas.</li></ul>',
           'La mejor forma de ver si encaja en tu empresa es abrir la demostración en vivo.',
         ],
         orbit: [
@@ -398,7 +387,7 @@
         ],
         demo: `Te mostramos la plataforma completa con datos de ejemplo en una ${LINK(DEMO, 'demostración de 30 minutos')} — eliges el día y la hora.`,
         start: [
-          `Creas la cuenta online en ${LINK(SIGNUP, 'app.fleetflow.systems')} en pocos minutos y eliges el plan según el tamaño de la flota. El equipo aprueba la cuenta y la suscripción empieza de pago, mensual o anual — no hay periodo de prueba gratis.`,
+          'Nos pides una propuesta — aquí o por email — y te enviamos el plan y el precio a medida de tu flota. Cuando aceptas, el equipo crea la cuenta contigo; la suscripción es mensual o anual, sin periodo de prueba gratis.',
           'Después importas conductores, vehículos y clientes desde Excel y envías a los conductores el enlace de la app, que se instala con un toque.',
           `Antes de decidir, mira la ${LINK(DEMO, 'demostración de 30 minutos')}.`,
         ],
@@ -428,7 +417,7 @@
         workshop: [
           'Tenemos software de taller completo:',
           '<ul><li>Trabajos por vehículo, agenda de citas e historial.</li><li>Revisiones, neumáticos y kilómetros con avisos.</li><li>Stock de piezas siempre contado y gastos por vehículo.</li><li>Hoja de trabajo en PDF y la app del taller para el equipo.</li><li>Piezas y vehículos importados desde PDF, Excel o CSV.</li></ul>',
-          `Viene en los planes con taller y existe también como producto solo de taller — mira los precios en ${LINK(SIGNUP, 'app.fleetflow.systems')} o pídenos una propuesta.`,
+          `Viene en los planes con taller y existe también como producto solo de taller — pídenos una propuesta.`,
         ],
         cars: [
           'Para empresas de portavehículos tenemos el paquete <b>Transporte de vehículos</b> — FleetFlow completa y un área hecha para transportar coches:',
@@ -495,35 +484,9 @@
 
   // ---------- Preços ----------
 
-  /** O plano para uma frota de n camiões: até 50 escolhe-se entre os pacotes, a partir de 51 é o escalão. */
-  function recommend(n) {
-    if (n > PLANS.planner.max) return { n, tier: TIERS.find((t) => n >= t.min && n <= t.max) };
-    return { n, plans: n <= PLANS.manual.max ? ['manual', 'planner', 'carrier'] : ['planner', 'carrier'] };
-  }
-
+  // 02/12 (founder): preços só a pedido — o assistente pergunta a frota e oferece a proposta; a tabela de preços já não está no site.
   function priceHtml(n, l) {
-    const L = T[l].pr;
-    const r = recommend(n);
-    const who = T[l].trucks(n);
-    if (r.tier) {
-      const t = r.tier;
-      return `<p>${L.big(who, L.range(t), money(t.m, l), money(t.y, l))}</p><p>${L.save(money(t.m * 12 - t.y, l))} ${L.bigInc}</p><p>${L.noTrial}</p>`;
-    }
-    const items = r.plans.map((k) => `<li>${L.line(L.names[k], money(PLANS[k].m, l), money(PLANS[k].y, l), L.desc[k])}</li>`).join('');
-    const intro = r.plans.length === 3 ? L.intro3(who) : L.intro2(who);
-    const adv = r.plans.length === 3 ? L.adv3 : L.adv2;
-    return `<p>${intro}</p><ul>${items}</ul><p>${adv} ${L.saveSmall}</p><p>${L.noTrial}</p>`;
-  }
-
-  /** Resumo para o email da FleetFlow (sempre em português: é a equipa que o lê). */
-  function planSummary(n) {
-    const r = recommend(n);
-    const m = (v) => money(v, 'pt');
-    if (r.tier) {
-      const t = r.tier;
-      return `Empresas grandes, escalão ${T.pt.pr.range(t)} — ${m(t.m)}/mês ou ${m(t.y)}/ano + IVA`;
-    }
-    return r.plans.map((k) => `${T.pt.pr.names[k]} (${m(PLANS[k].m)}/mês ou ${m(PLANS[k].y)}/ano)`).join(' ou ') + ' + IVA';
+    return `<p>${T[l].msg.quote(T[l].trucks(n))}</p>`;
   }
 
   // ---------- Perceber o que a pessoa escreveu ----------
@@ -760,7 +723,7 @@
     state.topics.add('price');
     setAwaitingFleet(false);
     say({ who: 'bot', key: 'price', n });
-    setChips(['contact', 'demo', 'signup', 'other', 'menu']);
+    setChips(['contact', 'demo', 'other', 'menu']);
   }
 
   function askFleet() {
@@ -949,7 +912,7 @@
     const f = lead.elements;
     const phone = f.phone.value.trim();
     const lines = ['— Enviado pelo assistente do site (fleetflow.one) —'];
-    if (state.fleet) lines.push(`Frota: ${T.pt.trucks(state.fleet)}`, `Plano sugerido: ${planSummary(state.fleet)}`);
+    if (state.fleet) lines.push(`Frota: ${T.pt.trucks(state.fleet)}`, 'Pediu proposta de preço');
     const TOPIC_PT = T.pt.chips;
     const seen = [...state.topics].map((t) => TOPIC_PT[t]).filter(Boolean);
     if (seen.length) lines.push(`Temas vistos: ${seen.join(', ')}`);
