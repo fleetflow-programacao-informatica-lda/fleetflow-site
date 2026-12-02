@@ -6,9 +6,9 @@
   'use strict';
 
   const APP = 'https://app.fleetflow.systems';
-  const DEMO = `${APP}/api/auth/demo-login?kind=full`;
+  const DEMO = 'https://meetings-eu1.hubspot.com/fleetflow/demo-fleetflow-30-min'; // 02/12: as demos da plataforma só abrem por link privado — aqui marca-se a demonstração
   // 26/11: demo do pacote Transporte de veículos (porta-automóveis).
-  const DEMO_CAR = `${APP}/api/auth/demo-login?kind=car`;
+  const DEMO_CAR = DEMO;
   const PRIVACY = `${APP}/legal/privacidade`;
   const TERMS = `${APP}/legal/termos`;
   const SIGNUP = `${APP}/login`;
@@ -94,11 +94,11 @@
           'A FleetFlow foi feita dentro de uma empresa de transportes portuguesa, para quem gere camiões, motoristas e cargas todos os dias.',
           'Além da plataforma, fazemos software de oficina, software à medida e sites com movimento. A empresa é a FleetFlow Programação INF Unipessoal Lda (NIF 519110790).',
         ],
-        demo: `A ${LINK(DEMO, 'demonstração ao vivo')} abre a plataforma completa com dados de exemplo, sem registo. Explora à vontade — nada do que fizeres mexe em dados reais.`,
+        demo: `Mostramos-te a plataforma completa, com dados de exemplo, numa ${LINK(DEMO, 'demonstração de 30 minutos')} — marcas o dia e a hora que te der jeito.`,
         start: [
           `Crias a conta online em ${LINK(SIGNUP, 'app.fleetflow.systems')} em poucos minutos e escolhes o plano pelo tamanho da frota. A equipa aprova a conta e a subscrição começa paga, mensal ou anual — não há período grátis.`,
           'Depois importas motoristas, veículos e clientes a partir de Excel e envias aos motoristas o link da app, que se instala num toque.',
-          `Antes de decidir, vê a ${LINK(DEMO, 'demonstração ao vivo')}.`,
+          `Antes de decidir, vê a ${LINK(DEMO, 'demonstração de 30 minutos')}.`,
         ],
         import: [
           'Não começas do zero: importas motoristas, veículos e clientes a partir de Excel, e os planos de cargas também podem entrar por ficheiro.',
@@ -131,7 +131,7 @@
         cars: [
           'Para empresas de porta-automóveis temos o pacote <b>Transporte de veículos</b> — a FleetFlow completa e uma área feita para transportar carros:',
           '<ul><li>Cada camião com os seus lugares (piso de cima e de baixo) e o desenho do camião com os carros por cliente.</li><li>Novo pedido ou nova carga com N carros ou carga completa; os carros sem matrícula ficam «por identificar» e o motorista completa na recolha.</li><li>Pedidos por email lidos e transformados em carros.</li><li>Parque com leitura do número de quadro (VIN) pelo telemóvel.</li><li>Guias digitais com QR, inspeção com fotos e assinatura, e faturação mensal por cliente para o programa certificado que já usas.</li></ul>',
-          `Experimenta a demonstração: ${LINK(DEMO_CAR, 'abrir a demo dos porta-automóveis')}. Para o preço, pede-nos uma proposta.`,
+          `Vê-o a funcionar: ${LINK(DEMO_CAR, 'marcar a demonstração dos porta-automóveis')}. Para o preço, pede-nos uma proposta.`,
         ],
         business: [
           'O <b>Orbit Business</b> é um agente de inteligência artificial personalizado para a tua empresa — de transportes ou de qualquer outro setor:',
@@ -177,7 +177,7 @@
         bigInc: 'Inclui a plataforma completa: planeador com o Orbit, GPS, cargas e e-CMR, Bolsa de Cargas, oficina, báscula, portal de clientes e todas as apps.',
         save: (s) => `Pagar ao ano poupa ${s} face a 12 mensalidades.`,
         saveSmall: 'Pagar ao ano sai mais barato do que 12 mensalidades.',
-        noTrial: `Não há período grátis: a subscrição começa paga, mensal ou anual. Antes de decidir, experimenta a ${LINK(DEMO, 'demonstração ao vivo')}.`,
+        noTrial: `Não há período grátis: a subscrição começa paga, mensal ou anual. Antes de decidir, experimenta a ${LINK(DEMO, 'demonstração de 30 minutos')}.`,
       },
       form: {
         name: 'Nome *', email: 'Email *', phone: 'Telefone', message: 'Mensagem', msgPh: 'Conta-nos um pouco da tua operação (opcional)',
@@ -245,11 +245,11 @@
           'FleetFlow was built inside a Portuguese transport company, for people who run trucks, drivers and loads every day.',
           'Besides the platform, we build workshop software, custom software and websites with motion. The company is FleetFlow Programação INF Unipessoal Lda (VAT no. PT519110790).',
         ],
-        demo: `The ${LINK(DEMO, 'live demo')} opens the full platform with sample data, no sign-up needed. Explore freely — nothing you do touches real data.`,
+        demo: `We show you the full platform with sample data in a ${LINK(DEMO, '30-minute demo')} — pick the day and time that suits you.`,
         start: [
           `Create your account online at ${LINK(SIGNUP, 'app.fleetflow.systems')} in a few minutes and pick the plan by fleet size. The team approves the account and the subscription starts paid, monthly or yearly — there is no free trial.`,
           'Then you import drivers, vehicles and customers from Excel and send your drivers the app link, which installs in one tap.',
-          `Before deciding, see the ${LINK(DEMO, 'live demo')}.`,
+          `Before deciding, see the ${LINK(DEMO, '30-minute demo')}.`,
         ],
         import: [
           "You don't start from scratch: import drivers, vehicles and customers from Excel, and load plans can come in from a file too.",
@@ -282,7 +282,7 @@
         cars: [
           'For car-carrier companies we have the <b>Vehicle transport</b> package — the full FleetFlow plus an area built for moving cars:',
           '<ul><li>Every truck with its own slots (upper and lower deck) and the truck drawn with the cars by customer.</li><li>New order or new load with N cars or a full load; cars without a plate are «to identify» and the driver completes them at pickup.</li><li>Email orders read and turned into cars.</li><li>Yard with VIN reading by phone.</li><li>Digital documents with QR, inspection with photos and signature, and monthly invoicing per customer to the certified software you already use.</li></ul>',
-          `Try the demo: ${LINK(DEMO_CAR, 'open the car-carrier demo')}. For pricing, ask us for a proposal.`,
+          `See it working: ${LINK(DEMO_CAR, 'book the car-carrier demo')}. For pricing, ask us for a proposal.`,
         ],
         business: [
           '<b>Orbit Business</b> is a custom artificial intelligence agent for your company — in transport or any other sector:',
@@ -328,7 +328,7 @@
         bigInc: 'It includes the full platform: planner with Orbit, GPS, loads and e-CMR, Load Exchange, workshop, weighbridge, customer portal and every app.',
         save: (s) => `Paying yearly saves ${s} compared with 12 monthly payments.`,
         saveSmall: 'Paying yearly costs less than 12 monthly payments.',
-        noTrial: `There is no free trial: subscriptions start paid, monthly or yearly. Before deciding, try the ${LINK(DEMO, 'live demo')}.`,
+        noTrial: `There is no free trial: subscriptions start paid, monthly or yearly. Before deciding, try the ${LINK(DEMO, '30-minute demo')}.`,
       },
       form: {
         name: 'Name *', email: 'Email *', phone: 'Phone', message: 'Message', msgPh: 'Tell us a little about your operation (optional)',
@@ -396,11 +396,11 @@
           'FleetFlow se hizo dentro de una empresa de transporte portuguesa, para quien gestiona camiones, conductores y cargas cada día.',
           'Además de la plataforma, hacemos software de taller, software a medida y webs con movimiento. La empresa es FleetFlow Programação INF Unipessoal Lda (NIF PT519110790).',
         ],
-        demo: `La ${LINK(DEMO, 'demostración en vivo')} abre la plataforma completa con datos de ejemplo, sin registro. Explora tranquilo — nada de lo que hagas toca datos reales.`,
+        demo: `Te mostramos la plataforma completa con datos de ejemplo en una ${LINK(DEMO, 'demostración de 30 minutos')} — eliges el día y la hora.`,
         start: [
           `Creas la cuenta online en ${LINK(SIGNUP, 'app.fleetflow.systems')} en pocos minutos y eliges el plan según el tamaño de la flota. El equipo aprueba la cuenta y la suscripción empieza de pago, mensual o anual — no hay periodo de prueba gratis.`,
           'Después importas conductores, vehículos y clientes desde Excel y envías a los conductores el enlace de la app, que se instala con un toque.',
-          `Antes de decidir, mira la ${LINK(DEMO, 'demostración en vivo')}.`,
+          `Antes de decidir, mira la ${LINK(DEMO, 'demostración de 30 minutos')}.`,
         ],
         import: [
           'No empiezas de cero: importas conductores, vehículos y clientes desde Excel, y los planes de cargas también pueden entrar por archivo.',
@@ -433,7 +433,7 @@
         cars: [
           'Para empresas de portavehículos tenemos el paquete <b>Transporte de vehículos</b> — FleetFlow completa y un área hecha para transportar coches:',
           '<ul><li>Cada camión con sus plazas (piso de arriba y de abajo) y el camión dibujado con los coches por cliente.</li><li>Nuevo pedido o nueva carga con N coches o carga completa; los coches sin matrícula quedan «por identificar» y el conductor los completa en la recogida.</li><li>Pedidos por email leídos y convertidos en coches.</li><li>Campa con lectura del número de bastidor (VIN) con el móvil.</li><li>Documentos digitales con QR, inspección con fotos y firma, y facturación mensual por cliente al programa certificado que ya usas.</li></ul>',
-          `Prueba la demostración: ${LINK(DEMO_CAR, 'abrir la demo de portavehículos')}. Para el precio, pídenos una propuesta.`,
+          `Míralo funcionando: ${LINK(DEMO_CAR, 'reservar la demostración de portavehículos')}. Para el precio, pídenos una propuesta.`,
         ],
         business: [
           '<b>Orbit Business</b> es un agente de inteligencia artificial personalizado para tu empresa — de transporte o de cualquier otro sector:',
@@ -479,7 +479,7 @@
         bigInc: 'Incluye la plataforma completa: planificador con Orbit, GPS, cargas y e-CMR, Bolsa de Cargas, taller, báscula, portal de clientes y todas las apps.',
         save: (s) => `Pagando al año ahorras ${s} frente a 12 mensualidades.`,
         saveSmall: 'Pagar al año sale más barato que 12 mensualidades.',
-        noTrial: `No hay periodo de prueba gratis: la suscripción empieza de pago, mensual o anual. Antes de decidir, prueba la ${LINK(DEMO, 'demostración en vivo')}.`,
+        noTrial: `No hay periodo de prueba gratis: la suscripción empieza de pago, mensual o anual. Antes de decidir, prueba la ${LINK(DEMO, 'demostración de 30 minutos')}.`,
       },
       form: {
         name: 'Nombre *', email: 'Email *', phone: 'Teléfono', message: 'Mensaje', msgPh: 'Cuéntanos un poco de tu operación (opcional)',
