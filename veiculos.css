@@ -216,3 +216,22 @@
 .wh__shots .wh__shot{margin:0;max-width:none;background:#0b1016}
 .wh__shot figcaption{padding:10px 14px;font-size:14px;color:#c9d4e0;background:#0b1016}
 @media (max-width:760px){.wh__shots{grid-template-columns:minmax(0,1fr)}}
+
+/* 02/12: porta-automóveis em foto (js/porta-carros-foto.js) — vazio = fantasma, carregado = acende com a cor do cliente, entregue = visto verde. */
+.cv__rig--foto{aspect-ratio:auto;overflow:visible;border-radius:0}
+.cvf__tabs{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:0 0 8px}
+.cvf__tab{font:inherit;font-size:12.5px;padding:5px 11px;border-radius:999px;border:1px solid #d5dcd9;background:#fff;color:#26303A;cursor:pointer}
+.cvf__tab.is-on{border-color:var(--cv-a);color:var(--cv-a);background:#e9f5f0}
+.cvf__stage{position:relative;border-radius:12px;overflow:hidden;background:#fff}
+.cvf__img{display:block;width:100%;height:auto;aspect-ratio:1600/400}
+.cvf__slot{position:absolute;border-radius:10px;outline:1.5px dashed rgba(85,97,108,.55);outline-offset:-2px;transition:box-shadow .5s,background .5s,outline-color .5s,backdrop-filter .5s}
+.cvf__slot.is-waiting,.cvf__slot.is-done{-webkit-backdrop-filter:grayscale(1) brightness(1.35) contrast(.55);backdrop-filter:grayscale(1) brightness(1.35) contrast(.55);background:rgba(255,255,255,.22)}
+.cvf__slot.is-loaded{outline:2px solid var(--c);box-shadow:0 0 0 2px color-mix(in srgb,var(--c) 28%,transparent),0 0 22px 3px color-mix(in srgb,var(--c) 50%,transparent)}
+.cvf__slot.is-done{outline:1.5px solid #0E8F6A}
+.cvf__slot.is-done::after{content:"";position:absolute;right:5px;top:4px;width:16px;height:16px;border-radius:50%;background:#0E8F6A url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.cvf__n{position:absolute;left:5px;top:4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#fff;border:1.5px solid var(--c,#55616C);font:700 10.5px/15px system-ui,sans-serif;text-align:center;color:#26303A}
+.cvf__slot.is-waiting .cvf__n,.cvf__slot.is-done .cvf__n{border-color:#AEBAB5}
+.cv__rig--foto.is-moving .cvf__img{animation:cvf-sway 1.2s ease-in-out infinite}
+@keyframes cvf-sway{50%{transform:translateY(-1px)}}
+@media (prefers-reduced-motion:reduce){.cv__rig--foto.is-moving .cvf__img{animation:none}.cvf__slot{transition:none}}
+@media (max-width:560px){.cvf__n{min-width:15px;height:15px;font-size:9px;line-height:12px}.cvf__slot.is-done::after{width:12px;height:12px;background-size:9px}}
