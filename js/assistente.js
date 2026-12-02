@@ -46,6 +46,7 @@
         where: 'Onde estão?', about: 'Quem são?', menu: 'Outra pergunta', other: 'Outra frota',
         demo: 'Ver demonstração', signup: 'Entrar',
         quoteSite: 'Pedir orçamento do site', quoteSoftware: 'Pedir orçamento', quotePlatform: 'Pedir proposta',
+        partner: 'Parcerias', quotePartnerGps: 'Pedir parceria GPS', quotePartnerInv: 'Pedir parceria faturação',
       },
       msg: {
         hello: 'Olá! Sou o assistente da FleetFlow, o TMS completo para transportadoras. Pergunta-me o que quiseres — preços para a tua frota, o Orbit, integrações, oficina, como começar — ou fala com a equipa.',
@@ -125,6 +126,11 @@
           '<ul><li>Emails: interpreta pedidos, classifica mensagens, extrai a informação e prepara respostas.</li><li>Documentos: lê e organiza PDFs, folhas Excel e anexos.</li><li>Finanças: prepara a faturação para o programa certificado que já usas.</li><li>Equipas: registo de horários e folhas de horas.</li><li>Relatórios por departamento e resumos para a administração.</li></ul>',
           'Uma pessoa confirma sempre o que importa. Instalamos na tua empresa e pagas por mês — pede-nos uma proposta.',
         ],
+        partner: [
+          'Aceitamos <b>parcerias</b> com empresas que queiram ligar o seu sistema à FleetFlow:',
+          '<ul><li><b>GPS e telemetria</b> — localizadores para pesados, telemetria de frotas de transporte, tacógrafo e combustível: as posições e os dados entram na FleetFlow e alimentam o mapa, o planeador e o Orbit.</li><li><b>Faturação</b> — programas de faturação certificados: as cargas feitas seguem como rascunho de fatura para o vosso sistema.</li></ul>',
+          'Carrega em «Pedir parceria», preenche os teus contactos e falamos contigo por email.',
+        ],
         warehouse: [
           'O <b>Software para armazéns</b> mostra o teu armazém em 3D, palete a palete. Cada posição tem o seu código — fila, andar e palete: A-0-1 é a primeira no chão, A-1-1 a de cima.',
           '<ul><li>Toca numa palete e vês produto, lote, quantidade e validade.</li><li>Leitor com pistola ou telemóvel: lê a etiqueta que a palete já traz e a da posição — entrada, saída e mudança de sítio sem papel; a palete errada é recusada.</li><li>Stock importado de Excel, PDF ou Word, ou metido à mão.</li><li>Inventário semanal, mensal ou anual para auditoria, com a contagem e as diferenças.</li><li>Etiquetas QR das posições e das paletes sem etiqueta.</li><li>Armazenagem, entradas e saídas seguem para o programa de faturação certificado que já usas.</li></ul>',
@@ -198,6 +204,7 @@
         where: 'Where are you?', about: 'Who are you?', menu: 'Another question', other: 'Another fleet size',
         demo: 'See the demo', signup: 'Sign in',
         quoteSite: 'Get a website quote', quoteSoftware: 'Get a quote', quotePlatform: 'Ask for a proposal',
+        partner: 'Partnerships', quotePartnerGps: 'GPS partnership request', quotePartnerInv: 'Invoicing partnership request',
       },
       msg: {
         hello: "Hi! I'm the FleetFlow assistant — the complete TMS for transport companies. Ask me anything: prices for your fleet, Orbit, integrations, the workshop, how to start — or talk to the team.",
@@ -277,6 +284,11 @@
           '<ul><li>Email: understands requests, sorts messages, extracts information and drafts replies.</li><li>Documents: reads and organises PDFs, Excel sheets and attachments.</li><li>Finance: prepares invoicing for the certified software you already use.</li><li>Teams: time records and timesheets.</li><li>Reports per department and summaries for management.</li></ul>',
           'A person always confirms what matters. We set it up in your company and you pay monthly — ask us for a proposal.',
         ],
+        partner: [
+          'We welcome <b>partnerships</b> with companies that want to connect their system to FleetFlow:',
+          '<ul><li><b>GPS and telematics</b> — truck trackers, transport fleet telematics, tachograph and fuel: positions and data flow into FleetFlow and feed the map, the planner and Orbit.</li><li><b>Invoicing</b> — certified invoicing software: completed loads go to your system as draft invoices.</li></ul>',
+          'Tap «Request a partnership», leave your contact details and we will get back to you by email.',
+        ],
         warehouse: [
           '<b>Warehouse software</b> shows your warehouse in 3D, pallet by pallet. Every location has its code — row, level and pallet: A-0-1 is the first one on the floor, A-1-1 the one above.',
           '<ul><li>Tap a pallet to see product, batch, quantity and expiry.</li><li>Scanner gun or phone: reads the label the pallet already has and the location label — goods in, out and moves without paper; the wrong pallet is refused.</li><li>Stock imported from Excel, PDF or Word, or entered by hand.</li><li>Weekly, monthly or yearly inventory for audits, with the count and the differences.</li><li>QR labels for locations and for pallets without a label.</li><li>Storage, goods in and out go to the certified invoicing software you already use.</li></ul>',
@@ -350,6 +362,7 @@
         where: '¿Dónde estáis?', about: '¿Quiénes sois?', menu: 'Otra pregunta', other: 'Otra flota',
         demo: 'Ver la demostración', signup: 'Entrar',
         quoteSite: 'Pedir presupuesto de web', quoteSoftware: 'Pedir presupuesto', quotePlatform: 'Pedir propuesta',
+        partner: 'Alianzas', quotePartnerGps: 'Solicitar alianza GPS', quotePartnerInv: 'Solicitar alianza de facturación',
       },
       msg: {
         hello: '¡Hola! Soy el asistente de FleetFlow, el TMS completo para empresas de transporte. Pregúntame lo que quieras — precios para tu flota, Orbit, integraciones, taller, cómo empezar — o habla con el equipo.',
@@ -428,6 +441,11 @@
           '<b>Orbit Business</b> es un agente de inteligencia artificial personalizado para tu empresa — de transporte o de cualquier otro sector:',
           '<ul><li>Emails: interpreta pedidos, clasifica mensajes, extrae la información y prepara respuestas.</li><li>Documentos: lee y organiza PDFs, hojas Excel y adjuntos.</li><li>Finanzas: prepara la facturación para el programa certificado que ya usas.</li><li>Equipos: registro de horarios y hojas de horas.</li><li>Informes por departamento y resúmenes para la dirección.</li></ul>',
           'Una persona siempre confirma lo importante. Lo instalamos en tu empresa y pagas cada mes — pídenos una propuesta.',
+        ],
+        partner: [
+          'Aceptamos <b>alianzas</b> con empresas que quieran conectar su sistema a FleetFlow:',
+          '<ul><li><b>GPS y telemática</b> — localizadores para camiones, telemática de flotas de transporte, tacógrafo y combustible: las posiciones y los datos entran en FleetFlow y alimentan el mapa, el planificador y Orbit.</li><li><b>Facturación</b> — programas de facturación certificados: las cargas hechas llegan a vuestro sistema como borrador de factura.</li></ul>',
+          'Pulsa «Solicitar alianza», deja tus datos de contacto y te respondemos por email.',
         ],
         warehouse: [
           'El <b>Software para almacenes</b> muestra tu almacén en 3D, palé a palé. Cada ubicación tiene su código — fila, nivel y palé: A-0-1 es el primero en el suelo, A-1-1 el de encima.',
@@ -512,6 +530,7 @@
     ['custom', 'a-medida:4 por-medida:4 a-la-medida:4 medida:3 custom:4 bespoke desenvolv desarroll develop:2 programa-proprio software-proprio feito-para-nos'],
     ['app', 'app$ apps$ aplicac aplicat motorista conductor chofer driver telemovel movil android iphone ios$ smartphone'],
     ['planner', 'planea planif planner planning schedul escala$:2 nacional:2 iberic internacional:2 semana:1 week:1 rotas:2 rutas:2 routes:2'],
+    ['partner', 'parceria:9 parcerias:9 parceiro:7 parceiros:7 partner:9 partners:9 partnership:9 partnerships:9 alianza:9 alianzas:9 socio-tecnologico:7 revendedor:5 revendedores:5 reseller:5 resellers:5 distribuidor:4 integrador:5 integradores:5 empresa-de-gps:7 empresa-de-telemetria:7 empresa-de-faturacao:7 software-de-faturacao:4 ligar-o-nosso:6 ligar-o-meu-sistema:6 conectar-nuestro:6 connect-our:6'],
     ['integrations', 'integra:4 ligacoes:4 ligacao:4 liga-se conect connect api$ erp$ sage:2 primavera:2 outros-programas otros-programas other-software programas:2'],
     ['demo', 'demo$:4 demos$:4 demonstr:4 demostr:4 experiment:2 testar:2 probar:2 try$:2 ver-como-funciona see-it'],
     ['start', 'comec:4 comecar:4 empez:4 start:4 sign-up signup:4 regist:3 criar-conta crear-cuenta create-account abrir-conta conta$:3 cuenta$:3 account:3 onboard implement quanto-tempo cuanto-tiempo how-long arranque contratar:2 aderir:2 subscrever:2 gratis:2 free:2 trial:2 periodo-de-teste'],
@@ -596,7 +615,7 @@
   };
   // O menu principal e o segundo ("Mais temas").
   const TOPIC_CHIPS = ['price', 'benefits', 'orbit', 'integrations', 'workshop', 'start', 'contact', 'more'];
-  const MORE_CHIPS = ['warehouse', 'cars', 'business', 'what', 'app', 'planner', 'ecmr', 'exchange', 'security', 'contract', 'import', 'support', 'sites', 'custom', 'where', 'menu'];
+  const MORE_CHIPS = ['partner', 'warehouse', 'cars', 'business', 'what', 'app', 'planner', 'ecmr', 'exchange', 'security', 'contract', 'import', 'support', 'sites', 'custom', 'where', 'menu'];
   const FLEET_CHIPS = [10, 25, 50, 100, 300];
 
   const state = {
@@ -745,7 +764,8 @@
     security: ['contract', 'support', 'contact', 'menu'],
     support: ['start', 'import', 'contact', 'menu'],
     contract: ['price', 'start', 'demo', 'menu'],
-    integrations: ['gps', 'invoice', 'contact', 'menu'],
+    integrations: ['gps', 'invoice', 'partner', 'contact', 'menu'],
+    partner: ['quotePartnerGps', 'quotePartnerInv', 'contact', 'menu'],
     gps: ['integrations', 'app', 'price', 'menu'],
     invoice: ['integrations', 'price', 'contact', 'menu'],
     workshop: ['quotePlatform', 'import', 'price', 'menu'],
@@ -764,7 +784,7 @@
   // Temas que também abrem o formulário de contacto.
   const WITH_LEAD = new Set(['contact', 'where']);
   // Chips que abrem a janela "Pedir orçamento" (js/pedido.js) já com o serviço escolhido.
-  const QUOTE = { quoteSite: 'site', quoteSoftware: 'software', quotePlatform: 'platform' };
+  const QUOTE = { quoteSite: 'site', quoteSoftware: 'software', quotePlatform: 'platform', quotePartnerGps: 'partner_gps', quotePartnerInv: 'partner_invoicing' };
 
   function answerTopic(key) {
     setAwaitingFleet(false);
