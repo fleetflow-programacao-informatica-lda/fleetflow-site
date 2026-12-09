@@ -14,6 +14,7 @@
   <link rel="stylesheet" href="modulos.css" />
   <link rel="stylesheet" href="veiculos.css?v=0212b" />
   <link rel="stylesheet" href="assistente.css" />
+  <link rel="stylesheet" href="conta.css?v=0912" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="FleetFlow" />
   <meta property="og:title" content="FleetFlow — Software que move o mundo real" />
@@ -410,6 +411,34 @@
       </div>
     </section>
     <!-- 02/12 (founder): parcerias — empresas de GPS/telemetria e de faturação que queiram ligar o sistema delas à FleetFlow; o botão abre o "Pedir orçamento" (js/pedido.js) e o pedido chega ao email da FleetFlow. -->
+    <!-- 09/12: «Faz esta conta» — o custo do que se perde hoje, com os números da pessoa; sem os nossos preços (js/conta.js). -->
+    <section class="info" id="conta" aria-labelledby="conta-title" data-snap>
+      <div class="info__inner">
+        <div class="info__head">
+          <p class="hold__eyebrow" data-c="eyebrow">Faz esta conta</p>
+          <h2 class="hold__title" id="conta-title">
+            <span class="hold__title-muted" data-c="tm">Antes de dizeres que é caro,</span>
+            <span data-c="ts">vê quanto já pagas sem dar por isso.</span>
+          </h2>
+          <p class="info__lead" data-c="lead"></p>
+        </div>
+        <div class="conta__grid" data-snap-ignore>
+          <div class="conta__panel">
+            <div class="conta__group"><p class="conta__gtitle" data-c="g1"></p><div class="conta__row"><label for="conta-trucks" data-c="trucks"></label><div class="conta__in"><input id="conta-trucks" type="number" inputmode="decimal" min="0" max="5000" step="1" value="10"><span data-c="u_n"></span></div></div><div class="conta__row"><label for="conta-days" data-c="days"></label><div class="conta__in"><input id="conta-days" type="number" inputmode="decimal" min="0" max="31" step="1" value="22"><span data-c="u_d"></span></div></div></div>
+            <div class="conta__group"><p class="conta__gtitle" data-c="g2"></p><div class="conta__row"><label for="conta-empty" data-c="empty"></label><div class="conta__in"><input id="conta-empty" type="number" inputmode="decimal" min="0" max="100000" step="1" value="60"><span data-c="u_km"></span></div></div><div class="conta__row"><label for="conta-kmcost" data-c="kmcost"></label><div class="conta__in"><input id="conta-kmcost" type="number" inputmode="decimal" min="0" max="100000" step="0.05" value="0.90"><span>€/km</span></div></div></div>
+            <div class="conta__group"><p class="conta__gtitle" data-c="g3"></p><div class="conta__row"><label for="conta-wait" data-c="wait"></label><div class="conta__in"><input id="conta-wait" type="number" inputmode="decimal" min="0" max="100000" step="0.5" value="4"><span data-c="u_h"></span></div></div><div class="conta__row"><label for="conta-hcost" data-c="hcost"></label><div class="conta__in"><input id="conta-hcost" type="number" inputmode="decimal" min="0" max="100000" step="1" value="35"><span>€/h</span></div></div></div>
+            <div class="conta__group"><p class="conta__gtitle" data-c="g4"></p><div class="conta__row"><label for="conta-office" data-c="office"></label><div class="conta__in"><input id="conta-office" type="number" inputmode="decimal" min="0" max="24" step="0.5" value="3"><span data-c="u_h"></span></div></div><div class="conta__row"><label for="conta-ocost" data-c="ocost"></label><div class="conta__in"><input id="conta-ocost" type="number" inputmode="decimal" min="0" max="100000" step="1" value="15"><span>€/h</span></div></div><div class="conta__row"><label for="conta-lost" data-c="lost"></label><div class="conta__in"><input id="conta-lost" type="number" inputmode="decimal" min="0" max="100000" step="1" value="2"><span data-c="u_n"></span></div></div><div class="conta__row"><label for="conta-lval" data-c="lval"></label><div class="conta__in"><input id="conta-lval" type="number" inputmode="decimal" min="0" max="100000" step="10" value="450"><span>€</span></div></div></div>
+          </div>
+          <div class="conta__panel conta__out" aria-live="polite">
+            <div><p class="conta__gtitle" data-c="out"></p><p class="conta__total"><span id="conta-total"></span><small data-c="perMonth"></small></p><p class="conta__year" id="conta-year"></p></div>
+            <ul class="conta__bars"><li><div class="conta__bl"><span data-c="b1"></span><b id="conta-v1"></b></div><div class="conta__track"><span class="conta__fill" id="conta-f1"></span></div></li><li><div class="conta__bl"><span data-c="b2"></span><b id="conta-v2"></b></div><div class="conta__track"><span class="conta__fill" id="conta-f2"></span></div></li><li><div class="conta__bl"><span data-c="b3"></span><b id="conta-v3"></b></div><div class="conta__track"><span class="conta__fill" id="conta-f3"></span></div></li><li><div class="conta__bl"><span data-c="b4"></span><b id="conta-v4"></b></div><div class="conta__track"><span class="conta__fill" id="conta-f4"></span></div></li></ul>
+            <div class="conta__rec"><label for="conta-pct"><span data-c="rec"></span><b id="conta-pctv"></b></label><input id="conta-pct" type="range" min="5" max="50" step="5" value="10"><p class="conta__recv" id="conta-recv"></p></div>
+            <p class="conta__note" data-c="note"></p>
+            <a class="btn btn--glow" href="mailto:support@fleetflow.systems?subject=Demonstra%C3%A7%C3%A3o" data-pedido="platform"><span data-c="cta">Pedir demonstração</span><span class="btn__icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></span><span hidden data-pedido-note></span></a>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="info" id="parcerias" aria-labelledby="parcerias-title" data-snap>
       <div class="info__inner">
         <div class="info__head">
@@ -545,6 +574,7 @@
   </dialog>
   <script src="js/snap.js"></script>
   <script src="js/pedido.js"></script>
+  <script src="js/conta.js?v=0912"></script>
   <!-- 02/12: o desenho antigo (js/porta-automoveis.js) fica no repositório; agora o porta-automóveis é em foto. -->
   <script src="js/porta-carros-foto.js?v=0212b"></script>
   <script src="js/anuncios.js"></script>

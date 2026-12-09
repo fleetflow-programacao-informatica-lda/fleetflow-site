@@ -1,0 +1,35 @@
+/* «Faz esta conta» (#conta), 09/12 — o que a operação custa hoje, com os números da própria pessoa.
+   Sem os nossos preços: só o custo do que se perde, e o botão para pedir a demonstração. Tudo em js/conta.js. */
+.conta__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:14px;align-items:start}
+.conta__panel{padding:20px;border:1px solid var(--card-line);border-radius:18px;background:var(--card-bg);box-shadow:var(--card-shadow)}
+.conta__group{display:grid;gap:10px;padding:14px 0;border-top:1px solid var(--line)}
+.conta__group:first-child{padding-top:0;border-top:0}
+.conta__gtitle{margin:0;color:var(--primary-soft);font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.conta__row{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:12px}
+.conta__row label{color:var(--text-2);font-size:14px;line-height:1.35}
+.conta__in{display:flex;align-items:center;height:40px;padding:0 10px;border:1px solid var(--field-line);border-radius:10px;background:var(--surface-input)}
+.conta__in:focus-within{border-color:var(--primary);box-shadow:0 0 0 3px var(--tint-strong)}
+.conta__in input{width:100%;min-width:0;border:0;background:transparent;color:var(--text);font:inherit;font-size:15px;font-variant-numeric:tabular-nums;text-align:right;outline:0}
+.conta__in span{flex:none;margin-left:6px;color:var(--text-muted);font-size:12.5px}
+.conta__out{position:sticky;top:96px;display:grid;gap:16px}
+.conta__total{margin:0;font-size:clamp(34px,4vw,52px);font-weight:650;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.conta__total small{margin-left:6px;color:var(--text-muted);font-size:15px;font-weight:500;letter-spacing:-.01em}
+.conta__year{margin:6px 0 0;color:var(--text-soft);font-size:14.5px}
+.conta__year b{color:var(--danger);font-variant-numeric:tabular-nums}
+.conta__bars{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.conta__bars li{display:grid;gap:5px}
+.conta__bl{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--text-2)}
+.conta__bl b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.conta__track{height:8px;border-radius:99px;background:var(--hover-bg)}
+.conta__fill{display:block;height:100%;width:0;border-radius:inherit;background:var(--primary);transition:width .35s ease}
+.conta__rec{display:grid;gap:8px;padding:14px;border-radius:14px;background:var(--tint)}
+.conta__rec label{display:flex;justify-content:space-between;gap:12px;color:var(--text-2);font-size:14px}
+.conta__rec label b{color:var(--text);font-variant-numeric:tabular-nums}
+.conta__rec input[type=range]{width:100%;accent-color:var(--primary)}
+.conta__recv{margin:0;font-size:15px;color:var(--text-soft)}
+.conta__recv b{color:var(--primary-soft);font-size:20px;font-variant-numeric:tabular-nums}
+.conta__note{margin:0;color:var(--text-muted);font-size:12.5px;line-height:1.45}
+.conta__out .btn{justify-self:start}
+@media (max-width:900px){.conta__grid{grid-template-columns:minmax(0,1fr)}.conta__out{position:static}}
+@media (max-width:420px){.conta__row{grid-template-columns:minmax(0,1fr) 96px}.conta__panel{padding:16px}}
+@media (prefers-reduced-motion:reduce){.conta__fill{transition:none}}
