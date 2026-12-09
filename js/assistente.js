@@ -76,11 +76,11 @@
         contact: `Podes escrever-nos para ${MAILTO} ou deixar aqui o teu contacto — uma pessoa da equipa responde-te por email.`,
         where: [
           'Trabalhamos online, com empresas em Portugal e Espanha: a plataforma funciona no browser e nas apps, por isso não precisas de te deslocar.',
-          `A empresa é a FleetFlow Programação INF Unipessoal Lda (NIF 519110790). Para falar connosco escreve para ${MAILTO} ou deixa aqui o teu contacto.`,
+          `A empresa é a FleetFlow Programação INF Unipessoal Lda. Para falar connosco escreve para ${MAILTO} ou deixa aqui o teu contacto.`,
         ],
         about: [
           'A FleetFlow foi feita dentro de uma empresa de transportes portuguesa, para quem gere camiões, motoristas e cargas todos os dias.',
-          'Além da plataforma, fazemos software de oficina, software à medida e sites com movimento. A empresa é a FleetFlow Programação INF Unipessoal Lda (NIF 519110790).',
+          'Além da plataforma, fazemos software de oficina, software à medida e sites com movimento. A empresa é a FleetFlow Programação INF Unipessoal Lda.',
         ],
         demo: `Mostramos-te a plataforma completa, com dados de exemplo, numa ${LINK(DEMO, 'demonstração de 30 minutos')} — marcas o dia e a hora que te der jeito.`,
         start: [
@@ -234,11 +234,11 @@
         contact: `You can write to us at ${MAILTO} or leave your contact here — a person from the team will reply by email.`,
         where: [
           "We work online, with companies in Portugal and Spain: the platform runs in the browser and in the apps, so you don't need to travel anywhere.",
-          `The company is FleetFlow Programação INF Unipessoal Lda (VAT no. PT519110790). To talk to us, write to ${MAILTO} or leave your contact here.`,
+          `The company is FleetFlow Programação INF Unipessoal Lda. To talk to us, write to ${MAILTO} or leave your contact here.`,
         ],
         about: [
           'FleetFlow was built inside a Portuguese transport company, for people who run trucks, drivers and loads every day.',
-          'Besides the platform, we build workshop software, custom software and websites with motion. The company is FleetFlow Programação INF Unipessoal Lda (VAT no. PT519110790).',
+          'Besides the platform, we build workshop software, custom software and websites with motion. The company is FleetFlow Programação INF Unipessoal Lda.',
         ],
         demo: `We show you the full platform with sample data in a ${LINK(DEMO, '30-minute demo')} — pick the day and time that suits you.`,
         start: [
@@ -392,11 +392,11 @@
         contact: `Puedes escribirnos a ${MAILTO} o dejar aquí tu contacto — una persona del equipo te responderá por email.`,
         where: [
           'Trabajamos online, con empresas de Portugal y España: la plataforma funciona en el navegador y en las apps, así que no necesitas desplazarte.',
-          `La empresa es FleetFlow Programação INF Unipessoal Lda (NIF PT519110790). Para hablar con nosotros escribe a ${MAILTO} o deja aquí tu contacto.`,
+          `La empresa es FleetFlow Programação INF Unipessoal Lda. Para hablar con nosotros escribe a ${MAILTO} o deja aquí tu contacto.`,
         ],
         about: [
           'FleetFlow se hizo dentro de una empresa de transporte portuguesa, para quien gestiona camiones, conductores y cargas cada día.',
-          'Además de la plataforma, hacemos software de taller, software a medida y webs con movimiento. La empresa es FleetFlow Programação INF Unipessoal Lda (NIF PT519110790).',
+          'Además de la plataforma, hacemos software de taller, software a medida y webs con movimiento. La empresa es FleetFlow Programação INF Unipessoal Lda.',
         ],
         demo: `Te mostramos la plataforma completa con datos de ejemplo en una ${LINK(DEMO, 'demostración de 30 minutos')} — eliges el día y la hora.`,
         start: [
