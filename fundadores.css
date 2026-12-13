@@ -1,0 +1,68 @@
+/* 13/12/2026 — «Conhece os fundadores»: o cartaz dos fundadores refeito em HTML (as palavras mudam com a língua)
+   e a nossa história. O cartaz é sempre claro, como o original, também no tema escuro. */
+.fd .info__inner{max-width:1120px}
+.fd__head{margin-bottom:clamp(18px,3vh,32px)}
+
+.fd-banner{--g:#0f9d6e;--g2:#31e0a0;--ink:#0c1110;--ink2:#3d4743;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,34%) minmax(0,1fr);border-radius:22px;background:#fefefe;color:var(--ink);box-shadow:0 1px 0 rgba(0,0,0,.04),0 24px 60px -28px rgba(8,40,28,.35);isolation:isolate}
+:root[data-theme="dark"] .fd-banner{box-shadow:0 0 0 1px rgba(157,255,208,.18),0 30px 70px -30px rgba(49,224,160,.35)}
+.fd-banner__people{grid-column:1;grid-row:1/3;align-self:end;width:112%;max-width:none;height:auto;margin-left:-2%;display:block;position:relative;z-index:1}
+.fd-banner__body{grid-column:2;grid-row:1;position:relative;z-index:2;padding:clamp(20px,3.2vw,38px) clamp(18px,3vw,36px) 0 clamp(8px,1vw,14px);text-align:center}
+.fd-banner__logo{display:inline-flex;align-items:center;gap:.32em;font-size:clamp(28px,3.6vw,48px);font-weight:700;letter-spacing:-.04em;color:var(--ink)}
+.fd-banner__logo svg{width:1.05em;height:1.05em;color:var(--ink)}
+.fd-banner__logo sup{font-size:.34em;font-weight:600;margin-left:-.1em;align-self:flex-start;margin-top:.2em}
+.fd-banner__eyebrow{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 10px;color:var(--g);font-size:clamp(10.5px,1vw,13.5px);font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.fd-banner__eyebrow::before,.fd-banner__eyebrow::after{content:"";flex:0 1 70px;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--g))}
+.fd-banner__eyebrow::after{background:linear-gradient(90deg,var(--g),transparent)}
+.fd-banner__title{margin:0;font-size:clamp(20px,2.4vw,32px);font-weight:500;line-height:1.12;letter-spacing:-.025em;text-wrap:balance}
+.fd-banner__title span{display:block}
+.fd-banner__title strong{display:block;font-size:1.42em;font-weight:800;letter-spacing:-.035em}
+.fd-banner__lead{max-width:44em;margin:10px auto 0;color:var(--ink2);font-size:clamp(12.5px,1.05vw,15px);line-height:1.45;text-wrap:balance}
+
+.fd-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(6px,.8vw,10px);margin:clamp(14px,2vw,22px) 0 0;padding:0;list-style:none}
+.fd-tile{display:flex;flex-direction:column;align-items:center;gap:7px;padding:12px 6px 11px;border-radius:12px;background:#fff;box-shadow:0 0 0 1px rgba(12,17,16,.06),0 8px 18px -12px rgba(12,17,16,.28);font-size:clamp(11px,.95vw,13.5px);font-weight:600;line-height:1.18;text-wrap:balance}
+.fd-tile svg,.fd-ben svg{width:clamp(24px,2.4vw,32px);height:clamp(24px,2.4vw,32px);fill:none;stroke:var(--g);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+.fd-orbit{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:clamp(10px,1.6vw,22px);margin-top:clamp(12px,1.8vw,20px);padding:8px clamp(10px,1.4vw,18px) 8px 6px;border-radius:16px;background:linear-gradient(100deg,#05241b 0%,#0a4a35 45%,#0d6a4b 100%);text-align:left}
+.fd-orbit__brand{display:flex;align-items:center;gap:6px;color:#fff}
+.fd-orbit__brand img{width:clamp(64px,7vw,96px);height:auto;max-width:100%;filter:drop-shadow(0 0 18px rgba(49,224,160,.45))}
+.fd-orbit__name{display:flex;flex-direction:column;line-height:1}
+.fd-orbit__name b{font-size:clamp(20px,2.4vw,32px);font-style:italic;font-weight:800;letter-spacing:.02em}
+.fd-orbit__name small{margin-top:5px;font-size:clamp(9.5px,.85vw,12px);font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#c9ffe6}
+.fd-bens{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:0;padding:0;list-style:none}
+.fd-ben{display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px 6px;font-size:clamp(11px,.95vw,13.5px);font-weight:600;line-height:1.18;text-align:center;color:#fff;text-wrap:balance}
+.fd-ben svg{stroke:#9dffd0}
+.fd-ben+.fd-ben{border-left:1px solid rgba(157,255,208,.22)}
+
+.fd-banner__road{grid-column:2;grid-row:2;position:relative;z-index:0;margin-top:-6px}
+.fd-banner__road img{display:block;width:100%;max-width:100%;height:auto}
+.fd-banner__url{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;align-items:center;gap:10px;padding:12px clamp(16px,2.4vw,28px);background:linear-gradient(90deg,#07402d 0%,#0b6b4a 30%,rgba(11,107,74,0) 62%);color:#fff;font-size:clamp(13px,1.3vw,18px);font-weight:600;text-decoration:none;grid-column:1/-1}
+.fd-banner__url svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.6}
+.fd-banner__url:hover,.fd-banner__url:focus-visible{text-decoration:underline}
+.fd-banner__url:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+
+/* A história */
+.fd-story{max-width:42em;margin:clamp(28px,5vh,56px) auto 0;color:var(--text-2);font-size:clamp(15px,1.15vw,17.5px);line-height:1.65}
+.fd-story h2{margin:0 0 .5em;color:var(--text);font-size:clamp(26px,3vw,40px);font-weight:700;line-height:1.1;letter-spacing:-.03em;text-wrap:balance}
+.fd-story__lead{margin:0 0 1.1em;color:var(--text);font-size:1.12em;font-weight:600;line-height:1.45;text-wrap:balance}
+.fd-story p{margin:0 0 1em}
+.fd-story__lines{margin:1.6em 0 1.2em;padding:0 0 0 1em;border-left:3px solid var(--primary);list-style:none;color:var(--text);font-weight:700;font-size:1.06em;line-height:1.5}
+.fd-story__close{margin:0;color:var(--primary-soft);font-weight:700}
+
+@media (max-width:900px){
+  .fd-banner{grid-template-columns:1fr}
+  .fd-banner__body{grid-column:1;grid-row:1;padding:22px 16px 0}
+  .fd-banner__people{grid-column:1;grid-row:2;width:100%;max-width:520px;margin:14px 0 0;justify-self:start}
+  .fd-banner__road{grid-column:1;grid-row:3;margin-top:0}
+  .fd-banner__url{position:static;grid-column:1;grid-row:4;background:linear-gradient(90deg,#07402d,#0b6b4a)}
+  .fd-banner__eyebrow{gap:8px}
+  .fd-banner__eyebrow::before,.fd-banner__eyebrow::after{flex-basis:22px}
+  .fd-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .fd-orbit{grid-template-columns:1fr;justify-items:center;padding:12px;background:linear-gradient(180deg,#06291f 0%,#0b5a3f 55%,#0f7a55 100%)}
+  .fd-bens{width:100%}
+}
+@media (max-width:480px){
+  .fd-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .fd-bens{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+  .fd-ben:nth-child(3){border-left:0}
+  .fd-banner__url{font-size:13px}
+}
